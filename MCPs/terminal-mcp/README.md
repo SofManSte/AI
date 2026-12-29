@@ -1,12 +1,13 @@
 # Terminal MCP for AnythingLLM Desktop
 
-A Terminal MCP (Model Control Protocol) implementation that allows AnythingLLM Desktop to execute terminal commands, run tests, and manage files.
+A Terminal MCP (Model Control Protocol) implementation that allows AnythingLLM Desktop to execute terminal commands, run tests, manage files, and read SVG files.
 
 ## Features
 
 - Execute system commands like `go run` or `npm start`
 - Run tests and parse their outcomes
 - Read and write files
+- Read SVG files using PowerShell Get-Content with Raw and UTF8 encoding
 - Handle errors and timeouts appropriately
 - Support for SSE (Server-Sent Events) for MCP protocol compliance
 
@@ -39,7 +40,6 @@ Add the following to your AnythingLLM configuration:
     }
   }
 }
-
 ```
 
 ## API Endpoints
@@ -147,6 +147,62 @@ Run a test command
   }
 }
 ```
+
+### POST /read-svg
+Read an SVG file using PowerShell Get-Content with -Raw and -Encoding UTF8 flags
+
+**Request:**
+```json
+{
+  "method": "read-svg",
+  "params": {
+    "path": "C:\\path\\to\\image.svg"
+  }
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "svgContent": "<svg xmlns=\"http://www.w3.org/2000/svg\"...>",
+  "path": "C:\\path\\to\\image.svg"
+}
+```
+
+**Example Usage:**
+
+To read an SVG file like you would with PowerShell's `Get-Content -Raw -Encoding UTF8`:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "read-svg",
+    "arguments": {
+      "path": "C:\\path\\to\\icon.svg"
+    }
+  }
+}
+```
+
+This returns the raw SVG XML contents, which can be used for:
+- SVG manipulation and editing
+- Extracting SVG elements and attributes
+- Converting SVGs to other formats
+- Analyzing SVG content
+
+## Available Tools
+
+| Tool | Description |
+|------|-------------|
+| `execute` | Execute a command in the terminal |
+| `file.read` | Read content from a file |
+| `file.write` | Write content to a file |
+| `test.run` | Run tests with a command |
+| `read-svg` | Read SVG files using PowerShell Get-Content with Raw and UTF8 encoding |
 
 ## License
 

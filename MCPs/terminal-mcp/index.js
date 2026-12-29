@@ -65,7 +65,7 @@ const server = http.createServer(async (req, res) => {
         name: 'terminal-mcp',
         version: '1.0.0',
         description: 'Terminal MCP for executing commands and scripts',
-        methods: ['execute', 'file.read', 'file.write', 'test.run']
+        methods: ['execute', 'file.read', 'file.write', 'test.run', 'read-svg']
       }));
     }
     return;
@@ -208,6 +208,20 @@ const server = http.createServer(async (req, res) => {
                 },
                 required: ['command']
               }
+            },
+            {
+              name: 'read-svg',
+              description: 'Read an SVG file using PowerShell Get-Content with Raw and UTF8 encoding',
+              inputSchema: {
+                type: 'object',
+                properties: {
+                  path: {
+                    type: 'string',
+                    description: 'Path to the SVG file to read (Windows path format)'
+                  }
+                },
+                required: ['path']
+              }
             }
           ];
           
@@ -244,6 +258,9 @@ const server = http.createServer(async (req, res) => {
                 break;
               case 'test.run':
                 result = await handleTestRun(args);
+                break;
+              case 'read-svg':
+                result = await handleSvgRead(args);
                 break;
               default:
                 error = {
@@ -326,7 +343,15 @@ async function handleExecute(params) {
   const { command, cwd = '.', timeout = 30000 } = params;
   
   if (!command) {
-    throw new Error('No command provided');
+    return {
+      content: [
+        {
+          type: 'text',
+          text: 'No command provided'
+        }
+      ],
+      isError: true
+    };
   }
 
   try {
@@ -335,14 +360,26 @@ async function handleExecute(params) {
       timeout
     });
     
+    const output = `stdout:\n${result.stdout}\n\nstderr:\n${result.stderr}\n\ncode: ${result.code}`;
+    
     return {
-      success: true,
-      stdout: result.stdout,
-      stderr: result.stderr,
-      code: result.code
+      content: [
+        {
+          type: 'text',
+          text: output
+        }
+      ]
     };
   } catch (error) {
-    throw new Error(error.stderr || error.message);
+    return {
+      content: [
+        {
+          type: 'text',
+          text: `Command failed: ${error.stderr || error.message}`
+        }
+      ],
+      isError: true
+    };
   }
 }
 
@@ -350,14 +387,38 @@ async function handleExecute(params) {
 async function handleFileRead(params) {
   const { path } = params;
   
+  if (!path) {
+    return {
+      content: [
+        {
+          type: 'text',
+          text: 'No file path provided'
+        }
+      ],
+      isError: true
+    };
+  }
+  
   try {
     const content = fs.readFileSync(path, 'utf8');
     return {
-      success: true,
-      content
+      content: [
+        {
+          type: 'text',
+          text: content
+        }
+      ]
     };
   } catch (error) {
-    throw new Error(error.message);
+    return {
+      content: [
+        {
+          type: 'text',
+          text: `Failed to read file: ${error.message}`
+        }
+      ],
+      isError: true
+    };
   }
 }
 
@@ -365,13 +426,38 @@ async function handleFileRead(params) {
 async function handleFileWrite(params) {
   const { path, content } = params;
   
+  if (!path || !content) {
+    return {
+      content: [
+        {
+          type: 'text',
+          text: 'Path and content are required'
+        }
+      ],
+      isError: true
+    };
+  }
+  
   try {
     fs.writeFileSync(path, content, 'utf8');
     return {
-      success: true
+      content: [
+        {
+          type: 'text',
+          text: 'File written successfully'
+        }
+      ]
     };
   } catch (error) {
-    throw new Error(error.message);
+    return {
+      content: [
+        {
+          type: 'text',
+          text: `Failed to write file: ${error.message}`
+        }
+      ],
+      isError: true
+    };
   }
 }
 
@@ -380,7 +466,15 @@ async function handleTestRun(params) {
   const { command, cwd = '.', timeout = 30000 } = params;
   
   if (!command) {
-    throw new Error('No test command provided');
+    return {
+      content: [
+        {
+          type: 'text',
+          text: 'No test command provided'
+        }
+      ],
+      isError: true
+    };
   }
 
   try {
@@ -392,15 +486,26 @@ async function handleTestRun(params) {
     // Parse test results (assuming standard test output)
     const testResults = parseTestOutput(result.stdout);
     
+    const output = `stdout:\n${result.stdout}\n\nstderr:\n${result.stderr}\n\ncode: ${result.code}\n\nParsed results: ${JSON.stringify(testResults)}`;
+    
     return {
-      success: true,
-      stdout: result.stdout,
-      stderr: result.stderr,
-      code: result.code,
-      results: testResults
+      content: [
+        {
+          type: 'text',
+          text: output
+        }
+      ]
     };
   } catch (error) {
-    throw new Error(error.stderr || error.message);
+    return {
+      content: [
+        {
+          type: 'text',
+          text: `Test command failed: ${error.stderr || error.message}`
+        }
+      ],
+      isError: true
+    };
   }
 }
 
@@ -431,9 +536,41 @@ function parseTestOutput(output) {
   return results;
 }
 
+// Handle SVG file reading using PowerShell
+async function handleSvgRead(params) {
+  const { path } = params;
+
+  if (!path) {
+    throw new Error('No SVG file path provided');
+  }
+
+  try {
+    const svgContent = fs.readFileSync(path, 'utf8');
+
+    return {
+      content: [
+        {
+          type: 'text',
+          text: svgContent
+        }
+      ]
+    };
+  } catch (error) {
+    return {
+      content: [
+        {
+          type: 'text',
+          text: `Failed to read SVG: ${error.message}`
+        }
+      ],
+      isError: true
+    };
+  }
+}
+
 // Start the server
 server.listen(PORT, () => {
   console.log(`Terminal MCP server running on port ${PORT}`);
 });
 
-module.exports = { handleExecute, handleFileRead, handleFileWrite, handleTestRun };
+module.exports = { handleExecute, handleFileRead, handleFileWrite, handleTestRun, handleSvgRead };
