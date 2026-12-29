@@ -1,9 +1,7 @@
-const { exec } = require('child-process-promise');
+const exec = require('child-process-promise').exec;
 const fs = require('fs');
 const http = require('http');
-const url = require('url');
 const { promisify } = require('util');
-const execPromise = promisify(exec);
 
 // Simple MCP implementation using HTTP server with proper SSE support
 const PORT = process.env.PORT || 3002;
