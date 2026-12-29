@@ -1,2 +1,2 @@
 # AI
-AI stuff
+AI tooling and helpers
