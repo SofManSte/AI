@@ -1,7 +1,6 @@
-const exec = require('child-process-promise').exec;
 const fs = require('fs');
 const http = require('http');
-const { promisify } = require('util');
+const exec = require('child-process-promise').exec;
 
 // Simple MCP implementation using HTTP server with proper SSE support
 const PORT = process.env.PORT || 3002;
@@ -353,7 +352,7 @@ async function handleExecute(params) {
   }
 
   try {
-    const result = await execPromise(command, {
+    const result = await exec(command, {
       cwd,
       timeout
     });
@@ -476,7 +475,7 @@ async function handleTestRun(params) {
   }
 
   try {
-    const result = await execPromise(command, {
+    const result = await exec(command, {
       cwd,
       timeout
     });
