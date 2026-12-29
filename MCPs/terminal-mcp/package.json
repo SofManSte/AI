@@ -1,0 +1,22 @@
+{
+  "name": "terminal-mcp",
+  "version": "1.0.0",
+  "description": "Terminal MCP implementation for AnythingLLM Desktop",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "child-process-promise": "^2.2.1",
+    "express": "^4.21.0"
+  },
+  "keywords": [
+    "mcp",
+    "terminal",
+    "anythingllm",
+    "command-execution"
+  ],
+  "author": "MasterMine Team",
+  "license": "MIT"
+}

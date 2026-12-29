@@ -1,0 +1,13 @@
+{
+  "name": "terminal-mcp",
+  "description": "Terminal MCP for executing commands and tests",
+  "url": "http://localhost:3002",
+  "startupCommand": {
+    "command": "node",
+    "args": ["index.js"]
+  },
+  "healthCheck": {
+    "url": "http://localhost:3002/health",
+    "interval": 30000
+  }
+}
