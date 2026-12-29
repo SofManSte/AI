@@ -34,15 +34,12 @@ Add the following to your AnythingLLM configuration:
 {
   "mcpServers": {
     "terminal-mcp": {
-      "name": "Terminal MCP",
-      "description": "Terminal MCP for executing commands and scripts",
-      "url": "http://localhost:3002",
-      "startupCommand": "node index.js",
-      "startupArgs": [],
-      "autoStart": true
+      "type": "streamable",
+      "url": "http://localhost:3002/mcp"
     }
   }
 }
+
 ```
 
 ## API Endpoints
