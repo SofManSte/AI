@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Compiled/binary files
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Environment variables (if using .env)
+.env
+.env.local
+.env.*.local
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Lock files
+*.pidb
+*.lock

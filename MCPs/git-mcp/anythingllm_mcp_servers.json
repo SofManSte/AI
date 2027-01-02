@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "git-mastermine": {
+      "command": "C:\\src_somast\\AI\\MCPs\\git-mcp\\node.exe",
+      "args": [
+        "--no-warnings",
+        "--experimental-specifier-resolution=node",
+        "--enable-source-maps",
+        "C:\\src_somast\\AI\\MCPs\\git-mcp\\index.js",
+        "--repo",
+        "C:\\src_somast\\MasterMine"
+      ],
+      "transport": "stdio"
+    },
+    "git-mastermine-2": {
+      "command": "C:\\src_somast\\AI\\MCPs\\git-mcp\\node.exe",
+      "args": [
+        "--no-warnings",
+        "--experimental-specifier-resolution=node",
+        "--enable-source-maps",
+        "C:\\src_somast\\AI\\MCPs\\git-mcp\\index.js",
+        "--repo",
+        "C:\\src_somast\\MasterMine"
+      ],
+      "transport": "stdio"
+    }
+  }
+}

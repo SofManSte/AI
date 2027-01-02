@@ -1,0 +1,17 @@
+{
+  "name": "git-mcp",
+  "version": "1.0.0",
+  "description": "Read-only Git MCP for AnythingLLM Desktop",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "child-process-promise": "^2.2.1",
+    "express": "^4.21.0"
+  },
+  "keywords": ["mcp", "git", "anythingllm"],
+  "author": "MasterMine Team",
+  "license": "MIT"
+}
